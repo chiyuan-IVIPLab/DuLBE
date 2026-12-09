@@ -2,6 +2,16 @@
 
 **Dual-Mode Low-Rank Learner with Bridge-Prototype Ensemble for Vision-Language Class-Incremental Learning.**
 
+![Overview of DuLBE](assets/overview.png)
+
+DuLBE performs exemplar-free class-incremental learning with CLIP through
+gradient-guided dual-mode low-rank adaptation. A compact shared mode reuses
+historically occupied visual directions, while low-interference residual modes
+learn task-specific knowledge. Classification gradients update both modes,
+whereas distillation protects semantic structure only in the shared mode.
+At inference, reliability-weighted prototypes along visual-text geodesic bridges
+combine complementary visual and textual decision structures.
+
 [Paper](https://arxiv.org/abs/2609.36759)
 
 ## Installation
