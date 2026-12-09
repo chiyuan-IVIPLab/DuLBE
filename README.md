@@ -2,13 +2,7 @@
 
 **Dual-Mode Low-Rank Learner with Bridge-Prototype Ensemble for Vision-Language Class-Incremental Learning**
 
-<em>Chiyuan He</em><sup>1</sup>, <em>Zihuan Qiu</em><sup>1</sup>, <em>Fanman Meng</em><sup>1,&dagger;</sup>, <em>Chao Wang</em><sup>2</sup>,
-<em>Liangjiang Chen</em><sup>1</sup>, <em>Linfeng Xu</em><sup>1</sup>, <em>Qingbo Wu</em><sup>1</sup>, <em>Hongliang Li</em><sup>1</sup>
-
-<sup>1</sup> <em>University of Electronic Science and Technology of China, Chengdu, China</em><br>
-<sup>2</sup> <em>Qiyuan Lab, Beijing, China</em>
-
-<sup>&dagger;</sup> Corresponding author
+<img src="assets/authors.svg" width="720" alt="Chiyuan He (1), Zihuan Qiu (1), Fanman Meng (1, corresponding author), Chao Wang (2), Liangjiang Chen (1), Linfeng Xu (1), Qingbo Wu (1), Hongliang Li (1). 1: University of Electronic Science and Technology of China, Chengdu, China. 2: Qiyuan Lab, Beijing, China.">
 
 <p align="center">
   <img src="assets/overview.png" alt="Overview of DuLBE" width="720">

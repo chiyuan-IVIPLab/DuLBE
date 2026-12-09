@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="166" viewBox="0 0 960 166">
+  <rect width="960" height="166" fill="white"/>
+  <g font-family="Times New Roman, Times, Nimbus Roman, serif" font-style="normal" fill="#202020" text-anchor="middle">
+    <text x="480" y="29" font-size="25">Chiyuan He<tspan baseline-shift="super" font-size="16">1</tspan>, Zihuan Qiu<tspan baseline-shift="super" font-size="16">1</tspan>, Fanman Meng<tspan baseline-shift="super" font-size="16">1,&#8224;</tspan>, Chao Wang<tspan baseline-shift="super" font-size="16">2</tspan>,</text>
+    <text x="480" y="62" font-size="25">Liangjiang Chen<tspan baseline-shift="super" font-size="16">1</tspan>, Linfeng Xu<tspan baseline-shift="super" font-size="16">1</tspan>, Qingbo Wu<tspan baseline-shift="super" font-size="16">1</tspan>, Hongliang Li<tspan baseline-shift="super" font-size="16">1</tspan></text>
+    <text x="480" y="100" font-size="22"><tspan baseline-shift="super" font-size="14">1</tspan> University of Electronic Science and Technology of China, Chengdu, China</text>
+    <text x="480" y="129" font-size="22"><tspan baseline-shift="super" font-size="14">2</tspan> Qiyuan Lab, Beijing, China</text>
+    <text x="480" y="158" font-size="19">&#8224; Corresponding author</text>
+  </g>
+</svg>
