@@ -2,14 +2,13 @@
 
 **Dual-Mode Low-Rank Learner with Bridge-Prototype Ensemble for Vision-Language Class-Incremental Learning**
 
-Chiyuan He<sup>1,*</sup>, Zihuan Qiu<sup>1</sup>, Fanman Meng<sup>1,&dagger;</sup>, Chao Wang<sup>2</sup>,
-Liangjiang Chen<sup>1</sup>, Linfeng Xu<sup>1</sup>, Qingbo Wu<sup>1</sup>, Hongliang Li<sup>1</sup>
+<em>Chiyuan He</em><sup>1</sup>, <em>Zihuan Qiu</em><sup>1</sup>, <em>Fanman Meng</em><sup>1,&dagger;</sup>, <em>Chao Wang</em><sup>2</sup>,
+<em>Liangjiang Chen</em><sup>1</sup>, <em>Linfeng Xu</em><sup>1</sup>, <em>Qingbo Wu</em><sup>1</sup>, <em>Hongliang Li</em><sup>1</sup>
 
-<sup>1</sup> University of Electronic Science and Technology of China, Chengdu, China<br>
-<sup>2</sup> Qiyuan Lab, Beijing, China
+<sup>1</sup> <em>University of Electronic Science and Technology of China, Chengdu, China</em><br>
+<sup>2</sup> <em>Qiyuan Lab, Beijing, China</em>
 
-<sup>*</sup> Email: [cyhe@std.uestc.edu.cn](mailto:cyhe@std.uestc.edu.cn)<br>
-<sup>&dagger;</sup> Corresponding author. Email: [fmmeng@uestc.edu.cn](mailto:fmmeng@uestc.edu.cn)
+<sup>&dagger;</sup> Corresponding author
 
 <p align="center">
   <img src="assets/overview.png" alt="Overview of DuLBE" width="720">
