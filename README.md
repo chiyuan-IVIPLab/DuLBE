@@ -22,8 +22,7 @@ exported to `~/.cache/dulbe/` on first use.
 
 ## Datasets
 
-All JSON files deliberately leave `dataset_root` and `model_path` empty.
-Pass paths at runtime or fill in these fields. Download data separately:
+Download data separately:
 
 | Data | Download / required split |
 | --- | --- |
@@ -46,12 +45,6 @@ sun/{train,test}/<class>/...
 cars/{train,test}/<class>/...
 food101/food-101/{images,meta}/...
 ```
-
-For ImageNet-R, arrange images according to the linked split, naming the test
-folder `test`. Keep class folders and their alphabetical ordering unchanged.
-SUN/Cars must use the ENGINE subsets, rather than the full original datasets.
-Class orders are embedded in the JSON files; class names and ImageNet subset
-lists are the only additional protocol assets.
 
 ## Run
 
