@@ -2,7 +2,9 @@
 
 **Dual-Mode Low-Rank Learner with Bridge-Prototype Ensemble for Vision-Language Class-Incremental Learning.**
 
-![Overview of DuLBE](assets/overview.png)
+<p align="center">
+  <img src="assets/overview.png" alt="Overview of DuLBE" width="720">
+</p>
 
 DuLBE performs exemplar-free class-incremental learning with CLIP through
 gradient-guided dual-mode low-rank adaptation. A compact shared mode reuses
@@ -81,6 +83,20 @@ choose another directory. Existing results are not overwritten.
 not the best head selected using test labels at runtime.
 
 See [third-party notices](THIRD_PARTY_NOTICES.md) for the upstream CLIP/LoRA components.
+
+## Acknowledgements
+
+Our implementation is built upon the official repositories of
+[ENGINE](https://github.com/LAMDA-CL/ICCV25-ENGINE),
+[RAPF](https://github.com/linlany/RAPF), and
+[MG-CLIP](https://github.com/linlany/MindtheGap).
+We thank the authors for sharing their code.
+
+## License
+
+DuLBE's original contributions are released under the [MIT License](LICENSE).
+Third-party code retains its respective rights and licensing terms; see
+[third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## Citation
 

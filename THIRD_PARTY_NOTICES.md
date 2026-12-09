@@ -1,5 +1,17 @@
 # Third-Party Notices
 
+The implementation builds upon these official research repositories:
+
+- ENGINE: https://github.com/LAMDA-CL/ICCV25-ENGINE
+- RAPF: https://github.com/linlany/RAPF
+- MG-CLIP: https://github.com/linlany/MindtheGap
+
+No LICENSE, COPYING, or NOTICE file was found in their main-branch repository
+trees when checked on 2026-12-09. Public availability does not itself grant an
+open-source license. Their authors retain all applicable rights; the DuLBE MIT
+license does not relicense their code. Redistribution permissions for any
+adapted code from these repositories must be confirmed with the rights holders.
+
 This package includes code adapted from the following projects:
 
 - OpenAI CLIP, MIT License, https://github.com/openai/CLIP
