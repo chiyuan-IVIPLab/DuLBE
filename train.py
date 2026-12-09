@@ -69,7 +69,6 @@ def main():
                 {
                     "protocol": config["protocol"],
                     "options": vars(args),
-                    "historical_reference": config["reference"],
                 },
                 indent=2,
             )

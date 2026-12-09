@@ -212,12 +212,6 @@
     48,
     175
   ],
-  "reference": {
-    "last": 84.21666666666667,
-    "avg": 88.35671708968107,
-    "source": "tune_imagenetr_g1_i8_e3_lr15e4_tempgrid",
-    "tasks": 10
-  },
   "options": {
     "prompt_template": "",
     "task_num": 10,

@@ -112,12 +112,6 @@
     35,
     39
   ],
-  "reference": {
-    "last": 84.21,
-    "avg": 89.50490873015873,
-    "source": "loda_class_mix_fine_g1_i8_bridge10_bs32_kdintra005_pi0075_s0_cifar_t10",
-    "tasks": 10
-  },
   "options": {
     "prompt_template": "",
     "task_num": 10,

@@ -212,12 +212,6 @@
     86,
     165
   ],
-  "reference": {
-    "last": 79.96202968588194,
-    "avg": 84.86555281611645,
-    "source": "loda_cub200_20-20_epochs3_kdconf85_g4_i8_bird_finegrid",
-    "tasks": 10
-  },
   "options": {
     "prompt_template": "a photo of a {}, a type of bird.",
     "task_num": 10,

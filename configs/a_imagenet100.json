@@ -112,12 +112,6 @@
     57,
     33
   ],
-  "reference": {
-    "last": 80.08,
-    "avg": 88.06884126984127,
-    "source": "loda_bofa_aligned_g1_i32_patchmask_r015_p05_classmix_imagenet100_t10",
-    "tasks": 10
-  },
   "options": {
     "prompt_template": "a photo of a {}.",
     "task_num": 10,

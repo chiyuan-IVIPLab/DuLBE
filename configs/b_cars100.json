@@ -112,12 +112,6 @@
     57,
     33
   ],
-  "reference": {
-    "last": 89.54200342885133,
-    "avg": 93.67447626618483,
-    "source": "loda_engine_strict_g1_i8_bridge10_cars100_10-10_t10_openclip_laion_kd2",
-    "tasks": 10
-  },
   "options": {
     "prompt_template": "",
     "task_num": 10,

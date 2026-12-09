@@ -112,12 +112,6 @@
     35,
     39
   ],
-  "reference": {
-    "last": 84.48,
-    "avg": 90.01430158730159,
-    "source": "loda_engine_bofa_aligned_g1_i8_bridge10_cifar100_openclip_age_old_combo",
-    "tasks": 10
-  },
   "options": {
     "prompt_template": "",
     "task_num": 10,

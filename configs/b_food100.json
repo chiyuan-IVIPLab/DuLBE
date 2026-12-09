@@ -112,12 +112,6 @@
     57,
     33
   ],
-  "reference": {
-    "last": 86.652,
-    "avg": 91.34121428571429,
-    "source": "loda_engine_food101_g1_i8_bridge10_openclip_e10_kd1_intra005_fixedsplit",
-    "tasks": 10
-  },
   "options": {
     "prompt_template": "a photo of {}, a type of food.",
     "task_num": 10,

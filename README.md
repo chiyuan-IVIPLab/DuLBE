@@ -7,7 +7,7 @@ experiment logs, hyperparameter searches, or ablation scripts are included.
 
 ## Installation
 
-The historical experiments used Python 3.8.20, PyTorch 2.4.1, torchvision 0.19.1,
+Use Python 3.8.20, PyTorch 2.4.1, torchvision 0.19.1,
 CUDA 12.1, and OpenCLIP 1.3.0.
 
 ```bash
@@ -78,41 +78,5 @@ choose another directory. Existing results are not overwritten.
 `metric.jsonl` and `summary.json` report the prediction head fixed in that JSON,
 not the best head selected using test labels at runtime.
 
-## Historical references
-
-These are the highest final accuracies located in the local uniform 10-task
-records for each benchmark, including their fixed prediction calibration.
-Avg is the mean accuracy across the ten stages from the **same** configuration.
-They are historical references, not a claim that all eight cleaned runs have
-already been rerun. Each JSON retains its source experiment identifier.
-
-The cleaned CIFAR-A runner has been checked through the first two tasks:
-98.50% and 96.10%, matching the historical run, including per-task and text-head
-accuracies. All eight dataset loaders were checked against the historical code
-for identical train/test samples, labels, and class orders. Bridge calculations
-and a training-step parameter-update comparison also match the historical code.
-
-| Setting | Dataset | Avg (%) | Last (%) |
-| --- | --- | ---: | ---: |
-| A | CIFAR-100 | 89.5049 | 84.2100 |
-| A | CUB-200 | 84.8656 | 79.9620 |
-| A | ImageNet-R | 88.3567 | 84.2167 |
-| A | ImageNet-100 | 88.0688 | 80.0800 |
-| B | CIFAR-100 | 90.0143 | 84.4800 |
-| B | SUN-300 | 86.4705 | 79.9400 |
-| B | Cars-100 | 93.6745 | 89.5420 |
-| B | Food-100 | 91.3412 | 86.6520 |
-
-The fixed settings preserve historical differences: CUB uses shared/residual
-rank 4/8, ImageNet-100 uses 1/32, and the others use 1/8. SUN, Cars, and Food
-also retain their historical I-semantic term (`i_semantic_weight=0.05`).
-These configurations reproduce the located experiments rather than silently
-replacing their settings with a common default.
-
-Some paper-table entries have not yet been matched to local complete runs.
-For ImageNet-R, the historical summary says 84.32, whereas its per-task metric
-file says 84.2167; this release uses the per-task record as its reference.
-Full-class CUB uses ten tasks of 20 classes. The unrelated `20-10` experiment
-only covers 110 classes in ten tasks and is excluded.
 
 See [third-party notices](THIRD_PARTY_NOTICES.md) for the upstream CLIP/LoRA components.

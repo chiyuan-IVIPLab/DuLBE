@@ -312,12 +312,6 @@
     225,
     185
   ],
-  "reference": {
-    "last": 79.94,
-    "avg": 86.47045238095238,
-    "source": "loda_engine_strict_sun_g1_i8_bridge10_e10_lr1e3_textlr4_patchmaskr02_vage_kd2_intra005_openclip_laion",
-    "tasks": 10
-  },
   "options": {
     "prompt_template": "a photo of a {}.",
     "task_num": 10,
