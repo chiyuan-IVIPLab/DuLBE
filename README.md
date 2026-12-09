@@ -2,8 +2,6 @@
 
 **Dual-Mode Low-Rank Learner with Bridge-Prototype Ensemble for Vision-Language Class-Incremental Learning.**
 
-One training entry point and eight fixed configurations. No datasets, checkpoints,
-experiment logs, hyperparameter searches, or ablation scripts are included.
 
 ## Installation
 
