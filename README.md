@@ -78,5 +78,16 @@ choose another directory. Existing results are not overwritten.
 `metric.jsonl` and `summary.json` report the prediction head fixed in that JSON,
 not the best head selected using test labels at runtime.
 
+By default, each class's bridge-depth reliability distribution is recorded when
+its task finishes and then kept fixed; later tasks only append new classes.
+To use the alternative that reestimates old-class reliability after every task:
+
+```bash
+python train.py --config configs/a_cifar100.json --data-root /path/to/cifar100 --gpu 0 --bridge-prior-update reestimate
+```
+
+The same option is available in JSON as `options.bridge_prior_update`
+(`freeze` by default, or `reestimate`). This controls reliability weights only;
+text embeddings continue to come from the current model.
 
 See [third-party notices](THIRD_PARTY_NOTICES.md) for the upstream CLIP/LoRA components.

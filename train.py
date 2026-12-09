@@ -15,6 +15,9 @@ def load_config(path):
         config = json.load(handle)
     protocol = config["protocol"]
     options = dict(config["options"])
+    options.setdefault("bridge_prior_update", "freeze")
+    if options["bridge_prior_update"] not in ("freeze", "reestimate"):
+        raise ValueError("bridge_prior_update must be freeze or reestimate")
     order = config["class_order"]
     count = (
         protocol["initial_increment"]
@@ -53,10 +56,16 @@ def main():
     )
     parser.add_argument("--gpu", default="0", help="CUDA device index")
     parser.add_argument(
+        "--bridge-prior-update", choices=("freeze", "reestimate"),
+        help="Keep old-class bridge priors fixed (default) or reestimate them each task",
+    )
+    parser.add_argument(
         "--dry-run", action="store_true", help="Validate and display the configuration"
     )
     cli = parser.parse_args()
     config, args = load_config(cli.config)
+    if cli.bridge_prior_update:
+        args.bridge_prior_update = cli.bridge_prior_update
     if cli.data_root:
         args.dataset_root = str(Path(cli.data_root).expanduser().resolve())
     if cli.weights:

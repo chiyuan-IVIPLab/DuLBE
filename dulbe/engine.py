@@ -4136,6 +4136,9 @@ def run(args, protocol) -> None:
     )
     bridge_proto_valid = torch.zeros(num_total_classes, device=device, dtype=torch.bool)
     old_stats: Dict[str, torch.Tensor] = {}
+    freeze_bridge_priors = getattr(args, "bridge_prior_update", "freeze") == "freeze"
+    frozen_prior_grids: dict[str, torch.Tensor] = {}
+    frozen_temp_grids: dict[str, torch.Tensor] = {}
     g_memory: Dict[str, torch.Tensor] = {}
     shared_g_bank: Dict[str, dict] = {}
     start_task = 0
@@ -4582,7 +4585,9 @@ def run(args, protocol) -> None:
             float(args.bridge_pi_beta),
             float(args.bridge_pi_smooth),
         )
-        bridge_depth_prior_bank[:block_end] = bridge_depth_prior_seen.detach()
+        old_prior_snapshot = bridge_depth_prior_bank[:block_start].clone()
+        if not freeze_bridge_priors:
+            bridge_depth_prior_bank[:block_end] = bridge_depth_prior_seen.detach()
         bridge_depth_loss_cur = _compute_bridge_depth_loss_seen_global(
             model=model,
             loader=stat_loader,
@@ -4608,7 +4613,12 @@ def run(args, protocol) -> None:
             grid_prior_seen = _prior_from_depth_loss(
                 bridge_depth_loss_seen, beta=float(grid_beta), smooth=float(grid_smooth)
             )
-            grid_prior_bank = grid_prior_seen.detach().clone()
+            if freeze_bridge_priors:
+                if label not in frozen_prior_grids:
+                    frozen_prior_grids[label] = bridge_depth_prior_bank.clone()
+                grid_prior_bank = frozen_prior_grids[label][:block_end]
+            else:
+                grid_prior_bank = grid_prior_seen.detach().clone()
             grid_prior_cur = _prior_from_depth_loss(
                 bridge_depth_loss_cur, beta=float(grid_beta), smooth=float(grid_smooth)
             )
@@ -4654,7 +4664,12 @@ def run(args, protocol) -> None:
                     beta=float(args.bridge_pi_beta),
                     smooth=float(args.bridge_pi_smooth),
                 )
-                temp_prior_bank = temp_prior_seen.detach().clone()
+                if freeze_bridge_priors:
+                    if label not in frozen_temp_grids:
+                        frozen_temp_grids[label] = bridge_depth_prior_bank.clone()
+                    temp_prior_bank = frozen_temp_grids[label][:block_end]
+                else:
+                    temp_prior_bank = temp_prior_seen.detach().clone()
                 temp_prior_cur = _prior_from_depth_loss(
                     temp_depth_loss_cur_map[label],
                     beta=float(args.bridge_pi_beta),
@@ -4663,6 +4678,14 @@ def run(args, protocol) -> None:
                 temp_prior_bank[block_start:block_end] = temp_prior_cur.detach()
                 bridge_temp_grid_banks[label] = temp_prior_bank
                 bridge_temp_grid_weights[label] = depth_weight.detach()
+        if freeze_bridge_priors:
+            assert torch.equal(
+                old_prior_snapshot, bridge_depth_prior_bank[:block_start]
+            ), "Old-class bridge priors must remain frozen."
+        print("[Bridge prior] mode={0} old_classes={1} new_classes={2}".format(
+            "freeze" if freeze_bridge_priors else "reestimate",
+            block_start, block_end - block_start,
+        ))
         bridge_class_route_cur = (
             (bridge_depth_prior_cur * (1.0 - bridge_alphas).view(1, -1))
             .sum(dim=-1)
