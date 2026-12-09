@@ -1,6 +1,15 @@
 # DuLBE (AAAI 2027)
 
-**Dual-Mode Low-Rank Learner with Bridge-Prototype Ensemble for Vision-Language Class-Incremental Learning.**
+**Dual-Mode Low-Rank Learner with Bridge-Prototype Ensemble for Vision-Language Class-Incremental Learning**
+
+Chiyuan He<sup>1,*</sup>, Zihuan Qiu<sup>1</sup>, Fanman Meng<sup>1,&dagger;</sup>, Chao Wang<sup>2</sup>,
+Liangjiang Chen<sup>1</sup>, Linfeng Xu<sup>1</sup>, Qingbo Wu<sup>1</sup>, Hongliang Li<sup>1</sup>
+
+<sup>1</sup> University of Electronic Science and Technology of China, Chengdu, China<br>
+<sup>2</sup> Qiyuan Lab, Beijing, China
+
+<sup>*</sup> Email: [cyhe@std.uestc.edu.cn](mailto:cyhe@std.uestc.edu.cn)<br>
+<sup>&dagger;</sup> Corresponding author. Email: [fmmeng@uestc.edu.cn](mailto:fmmeng@uestc.edu.cn)
 
 <p align="center">
   <img src="assets/overview.png" alt="Overview of DuLBE" width="720">
