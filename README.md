@@ -1,4 +1,8 @@
-# DuLBE (AAAI 2027)
+<p align="center">
+  <img src="assets/logo.png" alt="DuLBE" width="420">
+</p>
+
+<h2 align="center">AAAI 2027</h2>
 
 ## Dual-Mode Low-Rank Learner with Bridge-Prototype Ensemble for Vision-Language Class-Incremental Learning
 
