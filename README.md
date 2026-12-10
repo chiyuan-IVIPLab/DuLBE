@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" alt="DuLBE" width="420">
+  <img src="assets/logo.png" alt="DuLBE" width="240">
 </p>
 
 <h2 align="center">AAAI 2027</h2>
