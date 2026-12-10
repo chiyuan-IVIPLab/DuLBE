@@ -92,8 +92,9 @@ See [third-party notices](THIRD_PARTY_NOTICES.md) for the upstream CLIP/LoRA com
 
 Our implementation is built upon the official repositories of
 [ENGINE](https://github.com/LAMDA-CL/ICCV25-ENGINE),
-[RAPF](https://github.com/linlany/RAPF), and
-[MG-CLIP](https://github.com/linlany/MindtheGap).
+[RAPF](https://github.com/linlany/RAPF),
+[MG-CLIP](https://github.com/linlany/MindtheGap), and
+[C3Box](https://github.com/LAMDA-CL/C3Box).
 We thank the authors for sharing their code.
 
 ## License
