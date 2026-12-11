@@ -31,10 +31,45 @@ conda activate dulbe
 pip install -r requirements.txt
 ```
 
-Setting A uses OpenAI CLIP ViT-B/16. Setting B uses OpenCLIP ViT-B/16
-`laion400m_e32`. Weights download automatically; alternatively pass a compatible
-plain state dict with `--weights /path/to/weights.pt`. Setting-B weights are
-exported to `~/.cache/dulbe/` on first use.
+### Pretrained weights
+
+The experiments use the following pretrained backbones:
+
+| Setting | Backbone | Pretraining | Official weight download |
+| --- | --- | --- | --- |
+| A | OpenAI CLIP ViT-B/16 | OpenAI | [ViT-B-16.pt](https://openaipublic.azureedge.net/clip/models/5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f/ViT-B-16.pt) |
+| B | OpenCLIP ViT-B/16 | LAION-400M, `laion400m_e32` | [vit_b_16-laion400m_e32-55e67d44.pt](https://github.com/mlfoundations/open_clip/releases/download/v0.2-weights/vit_b_16-laion400m_e32-55e67d44.pt) |
+
+These are the upstream checkpoints registered by
+[OpenAI CLIP](https://github.com/openai/CLIP/blob/dcba3cb2e2827b402d2701e7e1c7d9fed8a20ef1/clip/clip.py)
+and [OpenCLIP 1.3.0](https://github.com/mlfoundations/open_clip/blob/v1.3.0/src/open_clip/pretrained.py).
+Weights download automatically when `--weights` is omitted. Setting-B weights
+are exported to `~/.cache/dulbe/vit_b16_laion400m_e32.pt` on first use.
+
+For a manual download, pass the OpenAI checkpoint directly:
+
+```bash
+python train.py --config configs/a_cifar100.json --data-root /path/to/cifar100 --weights /path/to/ViT-B-16.pt --gpu 0
+```
+
+For OpenCLIP, first export the downloaded checkpoint as a plain state dict using
+the same conversion as the automatic loader:
+
+```python
+import open_clip
+import torch
+
+model = open_clip.create_model(
+    "ViT-B-16",
+    pretrained="/path/to/vit_b_16-laion400m_e32-55e67d44.pt",
+    device="cpu",
+)
+torch.save(model.state_dict(), "vit_b16_laion400m_e32_state_dict.pt")
+```
+
+```bash
+python train.py --config configs/b_cifar100.json --data-root /path/to/cifar100 --weights ./vit_b16_laion400m_e32_state_dict.pt --gpu 0
+```
 
 ## Datasets
 
